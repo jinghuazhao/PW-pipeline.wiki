@@ -10,7 +10,7 @@ to generate plots which could be incorporated more easily into spreadsheet or do
 
 2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots.
 
-3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there are a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh).
+3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there is a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh).
 
 4. All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet with [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R).
 
