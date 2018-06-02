@@ -8,4 +8,44 @@ Some attempts have been made to facilitate these:
 
 3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there are a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh).
 
-4. Finally, all the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet with [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R).
+4. All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet with [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R).
+
+5. Finally, it is possible to invoke codes described at steps 1 and 2 from a usual DEPICT output (i.e., other than from PW-pipeline), e.g.,
+```bash
+export PW_location=/home/jhz22/D/PW-pipeline
+export cutoff_type=fdr
+export pvalue_cutoff=0.00001
+
+function network_plot()
+{
+     cp $PW_location/files/network_plot*.cfg $PW_location/files/network_plot_CytoscapeStyle_v1.xml .
+   # minor changes to network_plot.py are necessary.
+     export file_genesetenrichment=${db}_genesetenrichment.txt
+     sed -i 's|FILE_GENESETENRICHMENT|'"$file_genesetenrichment"'|g' network_plot.cfg
+     sed -i 's|OUTPUT_LABEL|'"$db"'|g' network_plot.cfg
+     sed -i 's|CUTOFF_TYPE|'"$cutoff_type"'|g' network_plot.cfg
+     sed -i 's|PVALUE_CUTOFF|'"$pvalue_cutoff"'|g' network_plot.cfg
+     $PW_location/files/network_plot.py network_plot.cfg
+   # The old version requires addtional changes as follows,
+   # sed 's/flag_interactive_cytoscape_session/interactive_cytoscape_session/g' network_plot.cfg > network_plot_2015.cfg
+   # sed -i 's|output_label: ./'"$db"'|output_label: network_plot_2015/'"$db"'|g' network_plot_2015.cfg
+   # $PW_location/files/network_plot_2015.py network_plot_2015.cfg
+   # pdftopng -r 300 ${db}_network_diagram.pdf ${db}_network_diagram
+   # mv ${db}_network_diagram-000001.png ${db}_network_diagram.png
+}
+
+for trait in BMI height
+do
+   export db=$trait
+   network_plot
+done
+
+R -q --no-save<<END
+f1 <-read.table("BMI_genesetenrichment.txt",as.is=TRUE,quote="",sep="\t",header=T)
+f2 <-read.table("height_genesetenrichment.txt",as.is=TRUE,quote="",sep="\t",header=T)
+
+table(f1$False.discovery.rate)
+table(f2$False.discovery.rate)
+END
+
+```
