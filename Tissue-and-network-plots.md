@@ -2,11 +2,10 @@ These are available from DEPICT, though one needs to round some rough edges.
 
 Some attempts have been made to facilitate these:
 
-1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R)
+1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R) to generate plots which could be incorporated more easily into spreadsheet or document.
 ```bash
 tissue_plot.sh BMI
 ```
-to generate plots which could be incorporated more easily into spreadsheet or document.
 
 2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots.
 
