@@ -14,7 +14,7 @@ Several flags are notable:
   * `cutoff_type.` This takes value of `fdr` or `pvalue` for network plot.
   * `pvalue_cutoff.` This sets pvalue cutoff for `cutoff_type`=`pvalue` for network plot.
 
-Moreover, potential downstream analysis such as clustering significant pathways and network of pathways is illustrated with [network.sh](files/network.sh), which performs affinity propagation and k-means clustering as well as generates .csv and .sif formats to be used by software gephi and Cytoscape.
+Moreover, potential downstream analysis such as clustering significant pathways and network of pathways is illustrated with [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh), which performs affinity propagation and k-means clustering as well as generates .csv and .sif formats to be used by software gephi and Cytoscape.
 
 Individual software are briefly described as follows.
 
