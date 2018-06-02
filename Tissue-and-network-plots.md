@@ -1,4 +1,4 @@
-These are available from DEPICT, though one needs to round some rough edges.
+Tissue plots are available from DEPICT, while network plots can be available for other software in the pipeline.
 
 Some attempts have been made to facilitate these:
 
