@@ -2,7 +2,11 @@ These are available from DEPICT, though one needs to round some rough edges.
 
 Some attempts have been made to facilitate these:
 
-1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R) to generate plots which could be incorporated more easily into spreadsheet or document.
+1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R)
+```bash
+tissue_plot.sh BMI
+```
+to generate plots which could be incorporated more easily into spreadsheet or document.
 
 2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots.
 
@@ -10,7 +14,7 @@ Some attempts have been made to facilitate these:
 
 4. All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet with [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R).
 
-5. Finally, it is possible to invoke codes described at steps 1 and 2 from a usual DEPICT output (i.e., other than from PW-pipeline), e.g.,
+5. Finally, it is possible to invoke codes described at step 2 from a usual DEPICT output (i.e., other than from PW-pipeline), e.g.,
 ```bash
 export PW_location=/home/jhz22/D/PW-pipeline
 export cutoff_type=fdr
