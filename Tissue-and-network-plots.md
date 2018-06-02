@@ -1,4 +1,4 @@
-Tissue plots are available from DEPICT, while network plots can be available for other software in the pipeline.
+Tissue plots are available from DEPICT, while network plots can also be available for other software in the pipeline.
 
 Some attempts have been made to facilitate these:
 
