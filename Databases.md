@@ -1,5 +1,3 @@
-# DATABASES
-
 Several databases can be supplied to MAGENTA, MAGMA and PASCAL while by default DEPICT uses its own database. The following table helps to choose specific software
 and database combinations,
 
