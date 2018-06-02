@@ -1,1 +1,1 @@
-All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet with [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R).
+All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet, e.g. [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R) for DEPICT.
