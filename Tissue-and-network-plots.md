@@ -13,6 +13,8 @@ export PW_location=/home/jhz22/D/PW-pipeline
 export _db=depict
 export cutoff_type=fdr
 export pvalue_cutoff=0.00001
+export oldprefix=/genetics/bin/DEPICT/data/reconstituted_genesets
+export prefix=/genetics/bin/DEPICT/data/reconstituted_genesets
 
 function network_plot()
 {
@@ -30,7 +32,7 @@ function network_plot()
    # $PW_location/files/network_plot_2015.py network_plot_2015.cfg
    # pdftopng -r 300 ${db}_network_diagram.pdf ${db}_network_diagram
    # mv ${db}_network_diagram-000001.png ${db}_network_diagram.png
-     sed -i 's|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|g' $PW_location/files/network.sh > network.sh
+     sed -i 's|'"$oldprefix"'|'"$prefix"'|g' $PW_location/files/network.sh > network.sh
     ./network.sh depict
 }
 
