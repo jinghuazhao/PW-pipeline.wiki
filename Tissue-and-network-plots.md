@@ -2,12 +2,12 @@ Tissue plots are available from DEPICT, while network plots can also be availabl
 
 Some attempts have been made to facilitate these:
 
-1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R) to generate plots which could be incorporated more easily into spreadsheet or document.
+**Tissue plots**. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R) to generate plots which could be incorporated more easily into spreadsheet or document.
 ```bash
 ./tissue_plot.sh BMI
 ```
 
-2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots. Now we start from a usual DEPICT output (i.e., other than from PW-pipeline),
+**Network plot**. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots. Now we start from a usual DEPICT output (i.e., other than from PW-pipeline),
 ```bash
 export PW_location=/home/jhz22/D/PW-pipeline
 export cutoff_type=fdr
@@ -29,6 +29,8 @@ function network_plot()
    # $PW_location/files/network_plot_2015.py network_plot_2015.cfg
    # pdftopng -r 300 ${db}_network_diagram.pdf ${db}_network_diagram
    # mv ${db}_network_diagram-000001.png ${db}_network_diagram.png
+     sed -i 's|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|g' $PW_location/files/network.sh > network.sh
+    ./network.sh depict
 }
 
 for trait in BMI height
@@ -45,11 +47,4 @@ for(trait in c("BMI","height")
 }
 END
 ```
-
-3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there is a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh). Given PW-pipeline, an attempt to hack into the shell script is as follows,
-```bash
-export PW_location=/home/jhz22/D/PW-pipeline
-export db=BMI
-sed -i 's|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|g' $PW_location/files/network.sh > network.sh
-./network.sh depict
-```
+where [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R), again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh), for the clustering is implemented which can help with the interpretation when there is a large number of significant pathways.
