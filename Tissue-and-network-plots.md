@@ -4,7 +4,7 @@ Some attempts have been made to facilitate these:
 
 1. The script [tissue_plot.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.sh) accepts the prefix of analysis (`label_for_output_files`) and calls up [tissue_plot.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/tissue_plot.R) to generate plots which could be incorporated more easily into spreadsheet or document.
 ```bash
-tissue_plot.sh BMI
+./tissue_plot.sh BMI
 ```
 
 2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots.
@@ -14,7 +14,7 @@ tissue_plot.sh BMI
 export PW_location=/home/jhz22/D/PW-pipeline
 export db=BMI
 sed -i 's|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|g' $PW_location/files/network.sh > network.sh
-network.sh depict
+./network.sh depict
 ```
 
 4. Finally, it is possible to invoke codes described at step 2 from a usual DEPICT output (i.e., other than from PW-pipeline), e.g.,
