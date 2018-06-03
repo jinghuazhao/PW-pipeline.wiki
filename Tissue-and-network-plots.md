@@ -38,11 +38,11 @@ do
 done
 
 R -q --no-save<<END
-f1 <-read.table("BMI_genesetenrichment.txt",as.is=TRUE,quote="",sep="\t",header=T)
-f2 <-read.table("height_genesetenrichment.txt",as.is=TRUE,quote="",sep="\t",header=T)
-
-table(f1$False.discovery.rate)
-table(f2$False.discovery.rate)
+for(trait in c("BMI","height")
+{
+  f <-read.table(paste0(trait,"_genesetenrichment.txt"),as.is=TRUE,quote="",sep="\t",header=T)
+  table(f$False.discovery.rate)
+}
 END
 ```
 
