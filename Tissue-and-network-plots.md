@@ -50,4 +50,4 @@ for(trait in c("BMI","height")
 }
 END
 ```
-where [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R), again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh), for the clustering is implemented which can help with the interpretation when there is a large number of significant pathways.
+where [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R), again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh), for the clustering is implemented which can help with the interpretation when there is a large number of significant pathways. Required R packages include `apcluster` and 'splitstackshape' among others.
