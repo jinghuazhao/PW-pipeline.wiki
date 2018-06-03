@@ -1,1 +1,3 @@
 All the output from geneset analysis, tissue enrichment analysis, affinity propagation clustering can be collected into a spreadsheet, e.g. [collect.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/DEPICT/collect.R) for DEPICT.
+
+An example is available for the latest GIANT BMI+Biobank meta-analysis, where geneset and tissue enrichment analysis results are contained in a file called BMI.xlsx, https://github.com/jinghuazhao/_WAS/blob/master/DEPICT/BMI.xlsx.
