@@ -10,6 +10,7 @@ Some attempts have been made to facilitate these:
 **Network plot**. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots. Now we start from a usual DEPICT output (i.e., other than from PW-pipeline),
 ```bash
 export PW_location=/home/jhz22/D/PW-pipeline
+export _db=depict
 export cutoff_type=fdr
 export pvalue_cutoff=0.00001
 
