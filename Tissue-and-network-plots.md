@@ -9,7 +9,13 @@ tissue_plot.sh BMI
 
 2. The script [network_plot.py](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network_plot.py) is modified on DEPICT distribution for affinity propagation clustering and Cytoscape plots.
 
-3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there is a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh).
+3. [network.R](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.R) for the clustering at step 2 is implemented which can help with the interpretation when there is a large number of significant pathways. This is again called by [network.sh](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/network.sh). Given PW-pipeline, it is possible to break into the shell script,
+```bash
+export PW_location=/home/jhz22/D/PW-pipeline
+export db=BMI
+sed -i 's|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|prefix=/genetics/bin/DEPICT/data/reconstituted_genesets|g' $PW_location/files/network.sh > network.sh
+network.sh depict
+```
 
 4. Finally, it is possible to invoke codes described at step 2 from a usual DEPICT output (i.e., other than from PW-pipeline), e.g.,
 ```bash
