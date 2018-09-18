@@ -65,4 +65,4 @@ reconstituted_genesets_150901.binary.rows.txt
 reconstituted_genesets_example.txt
 reconstituted_genesets_example.txt.Coexpression.dat
 ```
-where @ at the end of files indicates a symbolic link to file at an absolute location.
+where @ at the end of files indicates a symbolic link to file at an absolute location. Note that the network analysis requires R package `apcluster` and `splitstackshape`.
