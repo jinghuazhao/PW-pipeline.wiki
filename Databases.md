@@ -9,7 +9,7 @@ MSigDB   |   x     |   x   |  x
 DEPICT   |         |       |        |   x
 DEPICT*  |   x     |   x   |  x     |   x
 
-\* [The common database](https://github.com/jinghuazhao/PW-pipeline/files/depict_discretized_cutoff3.2.gmt) to all software is derived from [a database from DEPICT 
+\* [The common database](https://github.com/jinghuazhao/PW-pipeline/blob/master/files/depict_discretized_cutoff3.2.gmt?raw=true) to all software is derived from [a database from DEPICT 
 website](https://data.broadinstitute.org/mpg/depict/depict_download/reconstituted_genesets/GPL570-GPL96-GPL1261-GPL1355TermGeneZScores-MGI_MF_CC_RT_IW_BP_KEGG_z_z.txt.gz).
 
 Additional details about these databases are described here.
